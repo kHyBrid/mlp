@@ -1,0 +1,83 @@
+
+/* Starlight Glimmer Theme */
+
+body {
+    width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+
+    color: #493858;
+    background-color: #F8F3FA;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+header h1 {
+    margin-bottom: 0;
+    color: #76518F;
+}
+
+header p {
+    color: #947CA5;
+}
+
+nav {
+    padding: 12px 0;
+    border-top: 1px solid #C9B5D7;
+    border-bottom: 1px solid #C9B5D7;
+}
+
+nav a {
+    margin: 0 5px;
+    color: #76518F;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #35A995;
+    text-decoration: underline;
+}
+
+a {
+    color: #76518F;
+}
+
+a:visited {
+    color: #A16D9D;
+}
+
+a:hover {
+    color: #35A995;
+}
+
+h2 {
+    color: #805B9A;
+}
+
+main {
+    min-height: 400px;
+}
+
+footer {
+    margin-top: 40px;
+    color: #947CA5;
+    font-size: 14px;
+}
+
+footer hr {
+    border: none;
+    border-top: 1px solid #C9B5D7;
+}
+
+@media (max-width: 850px) {
+    body {
+        width: auto;
+        margin: 20px;
+    }
+}
