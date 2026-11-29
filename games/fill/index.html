@@ -3,89 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>星光熠熠的格子填充游戏</title>
+    <meta name="theme-color" content="#76518F">
+    <title>星光熠熠 · 一笔画</title>
     <link rel="stylesheet" href="game.css">
 </head>
 <body>
-    <div class="page">
+    <main class="page">
         <header class="site-header">
-            <p class="back-link"><a href="../../index.html">← 返回小马利亚</a></p>
-            <h1>星光熠熠的格子旅行</h1>
-            <p class="subtitle">Starlight's Grid Journey</p>
+            <a class="back-link" href="../../index.html">← 返回首页</a>
+            <h1>星光熠熠 · 一笔画</h1>
         </header>
 
-        <main>
-            <p class="intro">
-                帮助星光熠熠在方格中移动，让她伸长的身体轨迹填满所有空格。
-                避开障碍物，走过的格子可以再次经过。
-            </p>
-
-            <div class="game-layout">
-                <section class="game-area" aria-label="游戏区域">
-                    <div class="board-heading">
-                        <strong id="levelName">第一关：起点</strong>
-                        <span id="gameStatus" role="status">使用方向键或 WASD 移动</span>
-                    </div>
-
-                    <div class="board-wrap">
-                        <canvas id="gameCanvas" aria-label="星光熠熠格子游戏棋盘">
-                            你的浏览器不支持 Canvas，请更换浏览器。
-                        </canvas>
-                    </div>
-
-                    <div class="game-controls">
-                        <button id="undoButton" type="button">撤销一步</button>
-                        <button id="pauseButton" type="button">暂停</button>
-                        <button id="restartButton" type="button">重新开始</button>
-                    </div>
-
-                    <div class="mobile-controls" aria-label="方向控制">
-                        <button type="button" data-direction="up" aria-label="向上">↑</button>
-                        <div class="middle-controls">
-                            <button type="button" data-direction="left" aria-label="向左">←</button>
-                            <button type="button" data-direction="down" aria-label="向下">↓</button>
-                            <button type="button" data-direction="right" aria-label="向右">→</button>
-                        </div>
-                    </div>
-                </section>
-
-                <aside class="sidebar">
-                    <section class="info-section">
-                        <h2>游戏进度</h2>
-                        <p class="progress-numbers"><strong id="filledCount">1</strong> / <span id="totalCount">89</span> 格</p>
-                        <div class="progress-track" aria-label="填充进度">
-                            <div id="progressBar" class="progress-bar"></div>
-                        </div>
-                        <p class="small-note">身体轨迹长度：<span id="trailLength">1</span></p>
-                    </section>
-
-                    <section class="info-section">
-                        <h2>选择关卡</h2>
-                        <select id="levelSelect" aria-label="选择关卡">
-                            <option value="0">第一关：起点</option>
-                            <option value="1">第二关：绕行</option>
-                            <option value="2">第三关：迷宫</option>
-                        </select>
-                    </section>
-
-                    <section class="info-section rules">
-                        <h2>玩法说明</h2>
-                        <ol>
-                            <li>每移动一格，星光熠熠的身体轨迹就会延伸一格。</li>
-                            <li>走过的格子会被填色，可以再次经过。</li>
-                            <li>深紫色方格是障碍物，不能穿过。</li>
-                            <li>填满所有非障碍格子即可通关。</li>
-                        </ol>
-                    </section>
-                    <p class="small-note">键盘：方向键 / WASD。手机：使用棋盘下方的方向按钮。</p>
-                </aside>
+        <section class="game-panel" aria-label="游戏区域">
+            <div class="game-toolbar">
+                <label class="level-control">
+                    <span>关卡</span>
+                    <select id="levelSelect" aria-label="选择关卡">
+                        <option value="0">01 · 星光小径</option>
+                        <option value="1">02 · 紫色回廊</option>
+                    </select>
+                </label>
+                <strong id="progressCount" aria-live="polite">已填 1 / 21 格</strong>
             </div>
-        </main>
 
-        <footer>
-            <p>My Little Website · A small fan-made game</p>
-        </footer>
-    </div>
+            <div class="board-wrap">
+                <canvas id="gameCanvas" aria-label="一笔画游戏棋盘">
+                    你的浏览器不支持 Canvas。
+                </canvas>
+            </div>
+
+            <p id="gameStatus" class="game-status" role="status">方向键 / WASD 移动，每个格子只能经过一次。</p>
+
+            <div class="actions">
+                <button id="undoButton" type="button" disabled>撤销一步</button>
+                <button id="restartButton" type="button">重新开始</button>
+            </div>
+
+            <div class="mobile-controls" aria-label="方向控制">
+                <button type="button" data-direction="up" aria-label="向上">↑</button>
+                <div class="mobile-controls-row">
+                    <button type="button" data-direction="left" aria-label="向左">←</button>
+                    <button type="button" data-direction="down" aria-label="向下">↓</button>
+                    <button type="button" data-direction="right" aria-label="向右">→</button>
+                </div>
+            </div>
+
+            <p class="hint">目标：不重复、不交叉地走遍所有空格。</p>
+        </section>
+    </main>
 
     <script src="game.js"></script>
 </body>
