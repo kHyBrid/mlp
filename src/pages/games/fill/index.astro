@@ -1,0 +1,52 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../styles/game.css';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const headImage = `${base}games/fill/assets/starlight-head.png`;
+---
+<SiteLayout title="Starlight's Grid Journey - My Little Website" description="A one-stroke grid puzzle featuring Starlight Glimmer.">
+  <section class="game-page" id="gameRoot" data-head-image={headImage}>
+    <h2 class="game-title">Starlight's Grid Journey</h2>
+
+    <div class="game-toolbar">
+      <label class="level-control" for="levelSelect">
+        <span>Level</span>
+        <select id="levelSelect" aria-label="Choose level">
+          <option value="0">01 · Starlight Trail</option>
+          <option value="1">02 · Violet Passage</option>
+        </select>
+      </label>
+      <strong id="progressCount" aria-live="polite">Filled 1 / 21</strong>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="gameCanvas" aria-label="One-stroke grid puzzle">
+        Your browser does not support Canvas.
+      </canvas>
+    </div>
+
+    <p id="gameStatus" class="game-status" role="status">Use arrow keys or WASD to move.</p>
+
+    <div class="game-actions">
+      <button id="undoButton" type="button" disabled>Undo</button>
+      <button id="restartButton" type="button">Restart</button>
+    </div>
+
+    <div class="mobile-controls" aria-label="Direction controls">
+      <button type="button" data-direction="up" aria-label="Move up">↑</button>
+      <div class="mobile-controls-row">
+        <button type="button" data-direction="left" aria-label="Move left">←</button>
+        <button type="button" data-direction="down" aria-label="Move down">↓</button>
+        <button type="button" data-direction="right" aria-label="Move right">→</button>
+      </div>
+    </div>
+
+    <p class="game-hint">Visit every open square exactly once. Do not cross your own path or touch the obstacles.</p>
+  </section>
+  <script>
+    import '../../../scripts/fill-game.js';
+  </script>
+</SiteLayout>

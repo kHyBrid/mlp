@@ -1,0 +1,25 @@
+---
+const { base } = Astro.props;
+const links = [
+  { label: 'Home', href: base },
+  { label: 'About', href: `${base}about/` },
+  { label: 'Articles', href: `${base}articles/` },
+  { label: 'Projects', href: `${base}projects/` },
+  { label: 'Interests', href: `${base}interests/` },
+  { label: 'Links', href: `${base}links/` },
+  { label: 'Game', href: `${base}games/fill/` }
+];
+const basePath = base.replace(/\/$/, '');
+const normalizePath = (path) => {
+  const withoutBase = path.startsWith(basePath) ? path.slice(basePath.length) : path;
+  return withoutBase.replace(/\/$/, '') || '/';
+};
+const currentPath = normalizePath(Astro.url.pathname);
+---
+<nav class="site-nav site-width" aria-label="Main navigation">
+  {links.map((link) => {
+    const linkPath = normalizePath(link.href);
+    const isCurrent = currentPath === linkPath;
+    return <a href={link.href} aria-current={isCurrent ? 'page' : undefined}>{link.label}</a>;
+  })}
+</nav>

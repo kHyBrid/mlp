@@ -1,0 +1,135 @@
+.game-page {
+  width: min(100%, 620px);
+  margin: 0 auto;
+}
+
+.site-main .game-title {
+  margin-top: 2px;
+  margin-bottom: 16px;
+  background: var(--purple-dark);
+}
+
+.game-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.level-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--purple-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.game-page select,
+.game-page button {
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--purple-dark);
+  border-radius: 3px;
+  color: var(--purple-dark);
+  background: #fff;
+  font: inherit;
+}
+
+.game-page select,
+.game-page button:not(:disabled) {
+  cursor: pointer;
+}
+
+#progressCount {
+  color: var(--purple-dark);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-wrap {
+  width: 100%;
+  padding: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #FBF9FC;
+  touch-action: manipulation;
+}
+
+.game-status {
+  min-height: 22px;
+  margin: 9px 0 10px;
+  color: var(--purple-dark);
+  font-size: 13px;
+}
+
+.game-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.game-page button:hover:not(:disabled) {
+  background: var(--purple-light);
+}
+
+.game-page button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#restartButton {
+  border-color: var(--mint);
+  color: #247F73;
+}
+
+#restartButton:hover {
+  background: #E4F5F1;
+}
+
+.mobile-controls {
+  display: none;
+  width: 148px;
+  margin: 14px auto 0;
+}
+
+.mobile-controls button {
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  border-color: #B69ACD;
+  background: var(--purple-light);
+  font-size: 20px;
+}
+
+.mobile-controls > button {
+  display: block;
+  margin: 0 auto 5px;
+}
+
+.mobile-controls-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.game-hint {
+  margin: 13px 0 0;
+  color: #806B8F;
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .mobile-controls {
+    display: block;
+  }
+
+  .game-toolbar {
+    align-items: flex-start;
+  }
+}

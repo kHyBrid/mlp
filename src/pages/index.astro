@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Home - My Little Website" description="A little corner of the internet.">
+  <h2>Welcome!</h2>
+  <p>Hello, and welcome to my personal website. This is a small place for my notes, projects, interests, and other things I would like to share.</p>
+
+  <h2>Latest Updates</h2>
+  <ul>
+    <li><time datetime="2026-12-21">2026-12-21</time> — The website is being rebuilt with Astro.</li>
+    <li><time datetime="2026-11-26">2026-11-26</time> — The first website prototype was created.</li>
+  </ul>
+
+  <h2>Sections</h2>
+  <ul>
+    <li><a href={`${import.meta.env.BASE_URL}articles/`}>Articles</a> — Notes, thoughts, and things I've learned.</li>
+    <li><a href={`${import.meta.env.BASE_URL}projects/`}>Projects</a> — Small programs and personal projects.</li>
+    <li><a href={`${import.meta.env.BASE_URL}interests/`}>Interests</a> — Games, animation, and other interests.</li>
+    <li><a href={`${import.meta.env.BASE_URL}links/`}>Links</a> — Other websites worth visiting.</li>
+    <li><a href={`${import.meta.env.BASE_URL}games/fill/`}>Starlight's Grid Journey</a> — A one-stroke grid puzzle.</li>
+  </ul>
+</SiteLayout>

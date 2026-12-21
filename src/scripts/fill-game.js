@@ -28,7 +28,8 @@ const LEVELS = [
 ];
 
 const CELL_SIZE = 64;
-const HEAD_IMAGE_PATH = "assets/head.png";
+const gameRoot = document.getElementById("gameRoot");
+const HEAD_IMAGE_PATH = gameRoot?.dataset.headImage || "";
 
 const DIRECTIONS = {
     up:    { x: 0, y: -1, angle: -Math.PI / 2 },
@@ -54,7 +55,9 @@ headImage.onload = () => {
 headImage.onerror = () => {
     hasHeadImage = false;
 };
-headImage.src = HEAD_IMAGE_PATH;
+if (HEAD_IMAGE_PATH) {
+    headImage.src = HEAD_IMAGE_PATH;
+}
 
 let levelIndex = 0;
 let map = [];
